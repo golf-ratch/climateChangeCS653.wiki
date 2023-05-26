@@ -127,11 +127,8 @@ Figure 2. The monthly average U.S. land temperature in each year 2012-2021
 Figure 3. The monthly average U.S. area of snow coverage in each year 2012-2020
 ![](https://github.com/golf-ratch/climateChangeCS653/blob/main/visualization4.png?raw=true)
 The results show that there is a strong negative correlation between temperature and snow coverage areas. As temperature increases, snow coverage areas decrease. As a result of the increasing average global temperature, Figure 4 shows the trends of decreasing snow coverage in North America.
-(image)
 Figure 4. The trends of decreasing snow coverage in North America across 1970-2022
 Then, we install 2 Python libraries necessary to convert them into PARQUET format: pyarrow and fastparquet. The files will be uploaded to s3 bucket.
-
-Figure 3. Time-series visualization of the average U.S. area of snow coverage 2012-2022
 
 # Part VII Reflection & Suggestion for Further Studies
 From this group project work, there are many things that we can learn about using AWS service to deal with the big data project about global warming. Our main key takeaways are:
