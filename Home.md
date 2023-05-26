@@ -104,7 +104,9 @@ Afterwards, we run 2 following commands to upload them to our S3 bucket.
 
 ###  1.2 Ingesting Monthly Area of Snow Extent
 We ingest this dataset with its presigned URL by Cloud9 terminal as follows curl -o snow-lab.csv “https://snow-labb.s3.us-east 1.com/Snow_Lab-snow_coverage.csv?....”
-![](https://github.com/golf-ratch/climateChangeCS653/blob/main/retrive_dataset.png)
+![](https://github.com/golf-ratch/climateChangeCS653/blob/main/image.png?raw=true)
+Then, we install 2 Python libraries necessary to convert them into PARQUET format: pyarrow and fastparquet. The files will be uploaded to s3 bucket.
+![](https://github.com/golf-ratch/climateChangeCS653/blob/main/image4.png?raw=true)
 
 ## 2. Storage
 We choose Amazon Simple Storage Service (S3) for storage. We create 2 buckets: county-weather and snow-labb. The following picture shows the files inside the county-weather bucket.
