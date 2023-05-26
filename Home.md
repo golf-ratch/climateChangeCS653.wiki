@@ -121,11 +121,11 @@ By utilizing AWS's Quicksight, we can develop more effective, dynamic, and inter
 # VI. Result, Conclusion and Discussion
 In this study, we examined the proof of concept for using Amazon Web Services (AWS) to utilize big data analytics to tackle global warming and climate change problems. We used a variety of AWS services, including Cloud9, S3 bucket, AWS Glue, Amazon Athena, and Amazon Quicksight, to successfully achieve our objectives. The results of our study showed that AWS can be used to effectively tackle global warming and climate change problems. By using a variety of AWS services, we were able to collect, store, analyze, and visualize large amounts of data to gain a better understanding of the causes and effects of climate change. This information can then be used to develop solutions to mitigate the effects of climate change.
 The impact of the U.S. land temperature on snow coverage areas are analyzed by two visualizations, the monthly average U.S. land temperature in each year (Figure 2) and the monthly average U.S. area of snow coverage in each year (Figure 3).
-(image)
+[(image)](https://github.com/golf-ratch/climateChangeCS653/blob/main/visualization3.png?raw=true)![](https://github.com/golf-ratch/climateChangeCS653/blob/main/visualization3.png?raw=true)
 Figure 2. The monthly average U.S. land temperature in each year 2012-2021
-(image)
+![](https://github.com/golf-ratch/climateChangeCS653/blob/main/visualization2.png?raw=true)
 Figure 3. The monthly average U.S. area of snow coverage in each year 2012-2020
-
+![](https://github.com/golf-ratch/climateChangeCS653/blob/main/visualization4.png?raw=true)
 The results show that there is a strong negative correlation between temperature and snow coverage areas. As temperature increases, snow coverage areas decrease. As a result of the increasing average global temperature, Figure 4 shows the trends of decreasing snow coverage in North America.
 (image)
 Figure 4. The trends of decreasing snow coverage in North America across 1970-2022
