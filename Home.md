@@ -87,9 +87,7 @@ The project currently utilizes data only from the USA. However, in the future, i
 We ingest 2 datasets into S3 buckets by AWS Cloud9 terminal: EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid) and Monthly Area of Snow Extent. To import the datasets into our environment, we create an AWS Cloud9 environment and S3 buckets for storage.
 ### 1.1 Ingesting EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid)
 The dataset can be accessed with https://registry.opendata.aws/noaa-nclim grid/. After choosing Browse Bucket in the webpage, we find that the target dataset is stored in the path epinoaa/parquet/. Although the dataset is available in CSV format, we choose PARQUET format for storage efficiency optimization since it is much smaller in size than CSV. 
-
-	In Cloud9 terminal we make loop commands to iterate the file's name, which contains year and month, for example “201809-cty-scaled.parquet” stores data collected in September 2018. 2 commands following downloads the data from year 1951-2021 into our EC2 instance.
-
+In Cloud9 terminal we make loop commands to iterate the file's name, which contains year and month, for example “201809-cty-scaled.parquet” stores data collected in September 2018. 2 commands following downloads the data from year 1951-2021 into our EC2 instance.
 	(1) for year in `seq 1951 2021`; do for month in `seq 1 9`; 
 do wget "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/EpiNOAA/parquet/
 ${year}0${month}-cty-scaled.parquet"; done; done 
