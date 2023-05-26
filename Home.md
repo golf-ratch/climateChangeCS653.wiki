@@ -82,10 +82,43 @@ Some portions of the data, originally in CSV files, are converted to Parquet for
 Sustainability
 The project currently utilizes data only from the USA. However, in the future, if it becomes possible to incorporate temperature data from all countries around the world, the analysis coverage will significantly increase. This would enable analyzing the temperature of the entire globe consistently.
 
+# Data pipeline Implementation
+## 1. Ingestion
+We ingest 2 datasets into S3 buckets by AWS Cloud9 terminal: EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid) and Monthly Area of Snow Extent. To import the datasets into our environment, we create an AWS Cloud9 environment and S3 buckets for storage.
+### 1.1 Ingesting EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid)
+The dataset can be accessed with https://registry.opendata.aws/noaa-nclim grid/. After choosing Browse Bucket in the webpage, we find that the target dataset is stored in the path epinoaa/parquet/. Although the dataset is available in CSV format, we choose PARQUET format for storage efficiency optimization since it is much smaller in size than CSV. 
+
+	In Cloud9 terminal we make loop commands to iterate the file's name, which contains year and month, for example “201809-cty-scaled.parquet” stores data collected in September 2018. 2 commands following downloads the data from year 1951-2021 into our EC2 instance.
+
+	(1) for year in `seq 1951 2021`; do for month in `seq 1 9`; 
+do wget "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/EpiNOAA/parquet/
+${year}0${month}-cty-scaled.parquet"; done; done 
+
+(2) for year in `seq 1951 2021`; do for month in `seq 10 12`; 
+do wget "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/EpiNOAA/parquet/
+${year}${month}-cty-scaled.parquet"; done; done
+
+Afterwards, we run 2 following commands to upload them to our S3 bucket.
+
+(1) for year in `seq 1951 2021`; do for month in `seq 1 9`; do aws s3 cp "${year}0${month}-cty-scaled.parquet" s3://county-weather; done; done
+
+(2) for year in `seq 1951 2021`; do for month in `seq 10 12`; do aws s3 cp "${year}${month}-cty-scaled.parquet" s3://county-weather; done; done
+
+###  1.2 Ingesting Monthly Area of Snow Extent
+We ingest this dataset with its presigned URL by Cloud9 terminal as follows curl -o snow-lab.csv “https://snow-labb.s3.us-east 1.com/Snow_Lab-snow_coverage.csv?....”
+
+## 2. Storage
+We choose Amazon Simple Storage Service (S3) for storage. We create 2 buckets: county-weather and snow-labb. The following picture shows the files inside the county-weather bucket.
+## 3. Processing and Analysis
+We create an AWS Glue database and table by using the Athena query editor, which connects with the datasets in the S3 buckets.  With Athena, we can query the data from all files at once. As shown in the picture, there are 2 tables. We create views from queries for data visualization in the end. These SQL scripts are stored in our Github repository.
+## 4. Visualization
+Visualization is the representation of data or information in a visual format such as charts, graphs, maps, or infographics. Its purpose is to communicate complex data in a clear and intuitive way, allowing users to understand patterns, trends, and relationships within the data.
+
 # VI. Result, Conclusion and Discussion
 In this study, we examined the proof of concept for using Amazon Web Services (AWS) to utilize big data analytics to tackle global warming and climate change problems. We used a variety of AWS services, including Cloud9, S3 bucket, AWS Glue, Amazon Athena, and Amazon Quicksight, to successfully achieve our objectives. The results of our study showed that AWS can be used to effectively tackle global warming and climate change problems. By using a variety of AWS services, we were able to collect, store, analyze, and visualize large amounts of data to gain a better understanding of the causes and effects of climate change. This information can then be used to develop solutions to mitigate the effects of climate change.
 The impact of the U.S. land temperature on snow coverage areas are analyzed by two visualizations, the time-series of average U.S. land temperature (Figure 2) and the time-series of  average U.S. area of snow coverage (Figure 3).
 
+Then, we install 2 Python libraries necessary to convert them into PARQUET format: pyarrow and fastparquet. The files will be uploaded to s3 bucket.
 
 Figure 3. Time-series visualization of the average U.S. area of snow coverage 2012-2022
 
