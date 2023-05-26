@@ -141,3 +141,13 @@ The importance of data analysis and visualization: To identify trends and patter
 For further studies, the economical aspect such as tourism revenue and tourist count can be used to analyze more in-depth the effect of global warming and the tourism industry in the U.S. and all regions of the world. For example, a study could be conducted to compare the tourism revenue of a ski resort before and after a period of global warming. The study could also look at how the number of winter tourists has changed over time. This information could be used to better understand the economic impact of global warming and to develop strategies to mitigate its effects.
 ***
 
+# Reference
+<b id="docs-internal-guid-9ace535a-7fff-1907-8cd0-43e7eca6a314" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; font-weight: normal;"><div dir="ltr" align="left" style="margin-left: -1.8pt;">
+
+[1] | Abbass, K., Qasim, M.Z., Song, H. et al. A review of the global climate change impacts, adaptation, and sustainable mitigation measures. Environ Sci Pollut Res 29, 42539–42559 (2022). https://doi.org/10.1007/s11356-022-19718-6
+-- | --
+[2] | Rutgers University. Area of Snow Extent, https://climate.rutgers.edu/snowcover/table_area.php. Retrieved May, 2023
+[3] | I.Gerretsen. How climate change threatens to close ski resorts, https://www.bbc.com/future/article/20230124-how-climate-change-threatens-to-close-ski-resorts  Retrieved May, 2023
+[4] | NOAA U.S. Climate Gridded Dataset (NClimGrid) was accessed on May, 2023 from https://registry.opendata.aws/noaa-nclimgrid.
+
+</div></b>
