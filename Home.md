@@ -82,7 +82,7 @@ Some portions of the data, originally in CSV files, are converted to Parquet for
 Sustainability
 The project currently utilizes data only from the USA. However, in the future, if it becomes possible to incorporate temperature data from all countries around the world, the analysis coverage will significantly increase. This would enable analyzing the temperature of the entire globe consistently.
 
-# Data pipeline Implementation
+# V. Data pipeline Implementation
 ## 1. Ingestion
 We ingest 2 datasets into S3 buckets by AWS Cloud9 terminal: EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid) and Monthly Area of Snow Extent. To import the datasets into our environment, we create an AWS Cloud9 environment and S3 buckets for storage.
 ### 1.1 Ingesting EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid)
@@ -104,6 +104,7 @@ Afterwards, we run 2 following commands to upload them to our S3 bucket.
 
 ###  1.2 Ingesting Monthly Area of Snow Extent
 We ingest this dataset with its presigned URL by Cloud9 terminal as follows curl -o snow-lab.csv “https://snow-labb.s3.us-east 1.com/Snow_Lab-snow_coverage.csv?....”
+
 
 ## 2. Storage
 We choose Amazon Simple Storage Service (S3) for storage. We create 2 buckets: county-weather and snow-labb. The following picture shows the files inside the county-weather bucket.
