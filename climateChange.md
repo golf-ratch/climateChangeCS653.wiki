@@ -16,8 +16,37 @@ Global warming and climate change are having a significant impact on the world's
    The study uses the “NOAA U.S. Climate Gridded Dataset (NClimGrid)” to make an analysis of the changing of temperature in all states over the U.S. together with “Monthly Area of Snow Extent” to make a descriptive analysis of snow coverage area in North America Region.
 ## EpiNOAA - NOAA U.S. Climate Gridded Dataset (NClimGrid)
    The first dataset, NOAA U.S. Climate Gridded Dataset (NClimGrid) [4], consists of four climate variables derived from the GHCN-D dataset: maximum temperature, minimum temperature, average temperature and precipitation. Each file provides monthly values in a 5x5 lat/lon grid for the Continental United States. Data is available from 1895 to the present. For this study we use a derived version of the dataset called “EpiNOAA”. EpiNOAA is an analysis ready dataset that consists of a daily time-series of nClimGrid measures (maximum temperature, minimum temperature, average temperature, and precipitation) at the county scale. Each file provides daily values for the Continental United States. Data is available from 1951 to the present. Daily data are updated every 3 days with a preliminary data file. In this dataset, there are data fields as in Table 1.
+<b id="docs-internal-guid-a86bb184-7fff-d232-4e49-e5586fd99893" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; font-weight: normal;"><p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 10pt;"><span style="font-size: 9pt; font-family: Georgia; color: rgb(0, 0, 0); background-color: transparent; font-weight: 700; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-variant-alternates: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Table 1. </span><span style="font-size: 9pt; font-family: Georgia; color: rgb(0, 0, 0); background-color: transparent; font-weight: 400; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-variant-alternates: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Data fields of EpiNOAA - NOAA U.S. Climate Gridded Dataset </span></p><div dir="ltr" align="center" style="margin-left: 0pt;">
+
+Field | Description and format
+-- | --
+date | The date of the weather observation (format : mm/dd/yyyy)
+year | The year of the weather observation (format : yyyy)
+month | The month of the weather observation (format : mm)
+day | The day of the month of the weather (format : dd)
+state | The state in which the weather observation was taken (format : XX two abbreviations characters)
+county | The sub-area of the state in which the weather observation was taken
+region_code | The code which indicate state-county
+prcp | The amount of precipitation that fell on the day of the weather observation in millimeters (mm)
+tavg | The average temperature for the day of the weather observation in degree celsius (OC)
+tmin | The minimum temperature for the day of the weather observation in degree celsius (OC)
+tmax | The maximum temperature for the day of the weather observation in degree celsius (OC)
+
+</div></b>
 ## Monthly Area of Snow Extent
    The second dataset, Monthly Area of Snow Extent [5], is from the Rutgers Global Snow Lab. It shows the monthly area of snow cover in the Northern Hemisphere. The data is available from 1967 to the present. The data is presented in a table which the fields are as in Table 2.
+<b id="docs-internal-guid-bec9c9cb-7fff-a3a0-4ed2-85ad2ab5c7ca" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; font-weight: normal;"><p dir="ltr" style="line-height: 1.38; text-align: center; margin-top: 0pt; margin-bottom: 10pt;"><span style="font-size: 9pt; font-family: Georgia; color: rgb(0, 0, 0); background-color: transparent; font-weight: 700; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-variant-alternates: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Table 2. </span><span style="font-size: 9pt; font-family: Georgia; color: rgb(0, 0, 0); background-color: transparent; font-weight: 400; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-variant-alternates: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;">Data fields of Monthly Area of Snow Extent dataset</span></p><div dir="ltr" align="center" style="margin-left: 0pt;">
+
+Field | Description and format
+-- | --
+Year | The year of the snow cover observation
+Month | The month of the snow cover observation
+N.Hemisphere | The area of snow cover in the Northern Hemisphere in million square kilometers
+Eurasia | The area of snow cover in Eurasia in million square kilometers
+N.America | The area of snow cover in North America in million square kilometers
+N.America (no Greenland) | The area of snow cover in North America excluding Greenland in million square kilometers
+
+</div></b>
 
 Both datasets are fed to the system by using our constructed data pipeline ingestion, storage, analysis, and visualization to find the answer for the study.
 
@@ -31,7 +60,7 @@ Both datasets are fed to the system by using our constructed data pipeline inges
 ##Veracity
   The veracity of data refers to the accuracy and reliability of the data. Big data can be noisy and contain errors. NClimGrid has undergone certification and validation by NOAA, a reputable government agency specializing in climatology. However, ensuring data veracity is essential through verification and assessment for reliable analysis.
 ##Value
-  The value of data refers to the insights that can be gained from the data. Big data can  be used to make better decisions, improve products and services, and identify new opportunities. NClimGrid holds significant value, enabling environmental planning, agricultural decision-making, public dissemination of weather information, and facilitating climate-related research within the United States. The value derived from such analyses can enhance planning and decision-making processes by providing more confidence in utilizing weather data. Where an area of snow coverage dataset can be used to identify a correlation of snow area and the terrestrial temperature.
+  The value of data refers to the insights that can be gained from the data. Big data can be used to make better decisions, improve products and services, and identify new opportunities. NClimGrid holds significant value, enabling environmental planning, agricultural decision-making, public dissemination of weather information, and facilitating climate-related research within the United States. The value derived from such analyses can enhance planning and decision-making processes by providing more confidence in utilizing weather data. Where an area of snow coverage dataset can be used to identify a correlation of snow area and the terrestrial temperature.
 
 
 
