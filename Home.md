@@ -82,8 +82,19 @@ Some portions of the data, originally in CSV files, are converted to Parquet for
 Sustainability
 The project currently utilizes data only from the USA. However, in the future, if it becomes possible to incorporate temperature data from all countries around the world, the analysis coverage will significantly increase. This would enable analyzing the temperature of the entire globe consistently.
 
+# VI. Result, Conclusion and Discussion
+In this study, we examined the proof of concept for using Amazon Web Services (AWS) to utilize big data analytics to tackle global warming and climate change problems. We used a variety of AWS services, including Cloud9, S3 bucket, AWS Glue, Amazon Athena, and Amazon Quicksight, to successfully achieve our objectives. The results of our study showed that AWS can be used to effectively tackle global warming and climate change problems. By using a variety of AWS services, we were able to collect, store, analyze, and visualize large amounts of data to gain a better understanding of the causes and effects of climate change. This information can then be used to develop solutions to mitigate the effects of climate change.
+The impact of the U.S. land temperature on snow coverage areas are analyzed by two visualizations, the time-series of average U.S. land temperature (Figure 2) and the time-series of  average U.S. area of snow coverage (Figure 3).
 
 
+Figure 3. Time-series visualization of the average U.S. area of snow coverage 2012-2022
 
+# Part VII Reflection & Suggestion for Further Studies
+From this group project work, there are many things that we can learn about using AWS service to deal with the big data project about global warming. Our main key takeaways are:
+1. The importance of data collection: In order to understand the impact of climate change, we need to collect data from a variety of sources. This data can include research, news, weather datasets, and case studies of real-world impact of climate change datasets.
+2. The importance of data pipeline designing: Data pipeline designing is the process of creating a system for collecting, storing, and processing data. A well-designed data pipeline can ensure that data is collected and processed in a timely and efficient manner, and that it is accessible to users when they need it. Data pipeline designing is an essential part of any data-driven organization, and it is especially 3. The importance for organizations that are working to understand and address climate change.
+The importance of data analysis and visualization: To identify trends and patterns. The analysis can help us to understand how climate change is affecting the Earth's activities. Once we have analyzed the data, we need to visualize it in a way that is easy to understand. This visualization can help us to communicate the findings of our research to others.
+
+For further studies, the economical aspect such as tourism revenue and tourist count can be used to analyze more in-depth the effect of global warming and the tourism industry in the U.S. and all regions of the world. For example, a study could be conducted to compare the tourism revenue of a ski resort before and after a period of global warming. The study could also look at how the number of winter tourists has changed over time. This information could be used to better understand the economic impact of global warming and to develop strategies to mitigate its effects.
 ***
 
