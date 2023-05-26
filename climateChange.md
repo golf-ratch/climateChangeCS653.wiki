@@ -65,6 +65,7 @@ Both datasets are fed to the system by using our constructed data pipeline inges
 # IV. Architecture of Data Pipeline
 Our study proposes a data pipeline architecture that is guided by the six pillars of the AWS well-architected framework. Figure 1 shows the proposed data pipeline.
 
+![](https://github.com/golf-ratch/climateChangeCS653/blob/8186c0c466847705e3c6443185dea970a9462e6f/data%20pipeline%20architecture.png)
 Figure 1. The proposed data pipeline. Beginning with the AWS Cloud9 for running scripts to get datasets from the outside of an AWS account then load into buckets. Then create crawlers to get the schemas of datasets and create databases and tables. After that, Amazon Athena can analyze data by querying data from the datasets and create views that will be stored in the view bucket. Finally, Amazon QuickSight can use the results in the view bucket to visualize the information.
 
 The data pipeline is designed by considering the six pillars of the AWS Well-Architected Framework, as follows:
