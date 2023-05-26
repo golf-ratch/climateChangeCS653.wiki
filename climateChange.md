@@ -62,7 +62,7 @@ Both datasets are fed to the system by using our constructed data pipeline inges
 ##Value
   The value of data refers to the insights that can be gained from the data. Big data can be used to make better decisions, improve products and services, and identify new opportunities. NClimGrid holds significant value, enabling environmental planning, agricultural decision-making, public dissemination of weather information, and facilitating climate-related research within the United States. The value derived from such analyses can enhance planning and decision-making processes by providing more confidence in utilizing weather data. Where an area of snow coverage dataset can be used to identify a correlation of snow area and the terrestrial temperature.
 
-# Architecture of Data Pipeline
+# IV. Architecture of Data Pipeline
 Our study proposes a data pipeline architecture that is guided by the six pillars of the AWS well-architected framework. Figure 1 shows the proposed data pipeline.
 
 Figure 1. The proposed data pipeline. Beginning with the AWS Cloud9 for running scripts to get datasets from the outside of an AWS account then load into buckets. Then create crawlers to get the schemas of datasets and create databases and tables. After that, Amazon Athena can analyze data by querying data from the datasets and create views that will be stored in the view bucket. Finally, Amazon QuickSight can use the results in the view bucket to visualize the information.
