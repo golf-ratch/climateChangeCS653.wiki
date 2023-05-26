@@ -67,6 +67,19 @@ Our study proposes a data pipeline architecture that is guided by the six pillar
 
 Figure 1. The proposed data pipeline. Beginning with the AWS Cloud9 for running scripts to get datasets from the outside of an AWS account then load into buckets. Then create crawlers to get the schemas of datasets and create databases and tables. After that, Amazon Athena can analyze data by querying data from the datasets and create views that will be stored in the view bucket. Finally, Amazon QuickSight can use the results in the view bucket to visualize the information.
 
+The data pipeline is designed by considering the six pillars of the AWS Well-Architected Framework, as follows:
+## Operational excellence
+The designed data pipeline can effectively achieve the analysis objectives. It minimizes operation costs through good cost optimization. It also requires less time for analysis as the results are stored in a bucket for visualization.
+## Reliability
+AWS Glue is used to automatically discover the schema and metadata of data. In addition to that, a Data Engineer can also make further adjustments or modifications to the schema. This provides flexibility in handling data transformations and allows for adaptable changes to the incoming data.
+## Performance efficiency
+Choosing to use Parquet file format, which is a column-based storage, allows for faster data access when retrieving data by columns. Additionally, Parquet files have a small file size, resulting in space-saving storage.
+## Security
+During the work process, we follow the “least privilege” principles, an IAM role named “Engineer role” and “Scientist role” is assigned. This role effectively controls access, allowing limited usage of specific services such as S3, Amazon Athena, Amazon Quicksight, and AWS Glue. For the engineer role responsible for building the data pipeline, full access and utilization of all services are granted. However, for the scientist role, they are restricted to only viewing data within all buckets, querying data using Amazon Athena, and creating visualizations in Amazon Quicksight.
+## Cost optimization
+Some portions of the data, originally in CSV files, are converted to Parquet format to reduce the storage size in S3. Athena is utilized to create views, which are then stored in S3 for visualization purposes in Amazon QuickSight. Storing the data as views helps reduce the amount of data being imported into Amazon QuickSight.
+Sustainability
+The project currently utilizes data only from the USA. However, in the future, if it becomes possible to incorporate temperature data from all countries around the world, the analysis coverage will significantly increase. This would enable analyzing the temperature of the entire globe consistently.
 
 
 
